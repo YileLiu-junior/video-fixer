@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频审核系统</title>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="max-w-2xl mx-auto py-12 px-4">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">视频审核系统</h1>
+        <p class="text-gray-500 mb-8">上传短视频，自动检测画面文字中的品牌名错误、错字和型号信息错配</p>
+
+        <!-- Upload Form -->
+        <form hx-post="/api/review"
+              hx-target="#result"
+              hx-indicator="#spinner"
+              hx-encoding="multipart/form-data"
+              class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+            <label class="block mb-4">
+                <span class="text-sm font-medium text-gray-700 mb-1 block">选择视频文件（20-70秒，MP4/MOV/AVI/MKV/WEBM）</span>
+                <input type="file" name="file" accept="video/*"
+                       class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4
+                              file:rounded-lg file:border-0 file:text-sm file:font-semibold
+                              file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100
+                              cursor-pointer">
+            </label>
+            <button type="submit"
+                    class="w-full bg-blue-600 text-white py-2.5 px-4 rounded-lg font-medium
+                           hover:bg-blue-700 transition-colors disabled:opacity-50">
+                开始审核
+            </button>
+            <div id="spinner" class="htmx-indicator hidden text-center text-gray-500 mt-3">
+                <svg class="animate-spin inline-block h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                正在审核中，请稍候...
+            </div>
+        </form>
+
+        <!-- Result Area -->
+        <div id="result"></div>
+    </div>
+
+    <!-- Result Templates (rendered by HTMX swap) -->
+    <template id="pass-result">
+        <div class="bg-white rounded-xl shadow-sm border border-green-200 p-6">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold text-lg">✓</span>
+                <div>
+                    <h2 class="text-lg font-semibold text-green-800">通过审核</h2>
+                    <p class="text-sm text-green-600">未发现违规内容</p>
+                </div>
+            </div>
+            <div class="text-sm text-gray-500" id="product-badge"></div>
+        </div>
+    </template>
+
+    <template id="fail-result">
+        <div class="bg-white rounded-xl shadow-sm border border-red-200 p-6">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-600 font-bold text-lg">✕</span>
+                <div>
+                    <h2 class="text-lg font-semibold text-red-800">未通过审核</h2>
+                    <p class="text-sm text-red-600">发现以下问题：</p>
+                </div>
+            </div>
+            <div class="text-sm text-gray-500 mb-3" id="fail-product-badge"></div>
+            <ul class="space-y-3" id="reasons-list"></ul>
+        </div>
+    </template>
+
+    <template id="error-result">
+        <div class="bg-white rounded-xl shadow-sm border border-yellow-200 p-6">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600 font-bold text-lg">!</span>
+                <div>
+                    <h2 class="text-lg font-semibold text-yellow-800">审核失败</h2>
+                    <p class="text-sm text-yellow-600" id="error-detail">处理视频时出现错误，请重试</p>
+                </div>
+            </div>
+        </div>
+    </template>
+</body>
+</html>
