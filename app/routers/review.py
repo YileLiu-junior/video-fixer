@@ -4,19 +4,27 @@ from uuid import uuid4
 
 from fastapi import APIRouter, File, HTTPException, UploadFile, Request
 from fastapi.responses import HTMLResponse
-from fastapi.templating import Jinja2Templates
+from jinja2 import Environment, FileSystemLoader
 
 from app.config import UPLOAD_DIR, ALLOWED_EXTENSIONS, MAX_FILE_SIZE
 from app.services.review import run_review
 
 router = APIRouter()
-templates = Jinja2Templates(directory="app/templates")
+jinja_env = Environment(
+    loader=FileSystemLoader("app/templates"),
+    cache_size=0,
+)
+
+
+def _render_template(name: str, request: Request) -> str:
+    template = jinja_env.get_template(name)
+    return template.render({"request": request})
 
 
 @router.get("/", response_class=HTMLResponse)
 async def index(request: Request):
     """Serve the main page."""
-    return templates.TemplateResponse("index.html", {"request": request})
+    return HTMLResponse(_render_template("index.html", request))
 
 
 @router.post("/review")

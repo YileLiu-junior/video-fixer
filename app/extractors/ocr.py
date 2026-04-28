@@ -63,23 +63,29 @@ class OCRExtractor(TextExtractor):
         if not result:
             return []
 
+        page = result[0] if isinstance(result, (list, tuple)) else result
+        if not isinstance(page, dict):
+            return []
+
+        rec_texts = page.get("rec_texts") or []
+        rec_scores = page.get("rec_scores") or []
+        rec_polys = page.get("rec_polys") or []
+
         segments: list[TextSegment] = []
-        for item in result[0] or []:
-            parsed = self._parse_ocr_item(item)
-            if parsed is None:
+        for i, text in enumerate(rec_texts):
+            text = (text or "").strip()
+            if not text:
                 continue
 
-            points, text, confidence = parsed
-            if not text.strip():
-                continue
+            confidence = float(rec_scores[i]) if i < len(rec_scores) else 0.0
+            bbox = self._poly_to_bbox(rec_polys[i]) if i < len(rec_polys) else None
 
-            bbox = (points[0], points[1], points[4], points[5])
             segments.append(
                 TextSegment(
                     source=TextSource.OCR,
-                    text=text.strip(),
+                    text=text,
                     timestamp_sec=timestamp,
-                    confidence=float(confidence),
+                    confidence=confidence,
                     bbox=bbox,
                 )
             )
@@ -87,29 +93,20 @@ class OCRExtractor(TextExtractor):
         return segments
 
     @staticmethod
-    def _parse_ocr_item(item: Any) -> tuple[list[float], str, float] | None:
-        if not isinstance(item, (list, tuple)) or len(item) < 2:
-            return None
-
-        raw_points, text_score = item[0], item[1]
-        points = OCRExtractor._flatten_points(raw_points)
-        if len(points) < 8:
-            return None
-
-        if not isinstance(text_score, (list, tuple)) or len(text_score) < 2:
-            return None
-
-        return points, str(text_score[0]), float(text_score[1])
-
-    @staticmethod
-    def _flatten_points(raw_points: Any) -> list[float]:
-        if not isinstance(raw_points, (list, tuple)):
-            return []
-
-        if raw_points and isinstance(raw_points[0], (list, tuple)):
-            return [float(value) for point in raw_points for value in point[:2]]
-
-        return [float(value) for value in raw_points]
+    def _poly_to_bbox(poly: Any) -> tuple[float, float, float, float] | None:
+        """Convert 4-point polygon to (x1, y1, x2, y2) bounding box."""
+        try:
+            if hasattr(poly, "shape"):
+                poly = poly.tolist()
+            if len(poly) >= 4:
+                xs = [p[0] for p in poly]
+                ys = [p[1] for p in poly]
+                return (min(xs), min(ys), max(xs), max(ys))
+            if len(poly) == 4 and isinstance(poly[0], (int, float)):
+                return (poly[0], poly[1], poly[2], poly[3])
+        except (TypeError, IndexError, ValueError):
+            pass
+        return None
 
     @staticmethod
     def _timestamp_from_frame_path(frame_path: str) -> float:

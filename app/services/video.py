@@ -1,8 +1,12 @@
 import asyncio
 import shutil
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from app.config import FRAME_DIR
+
+_executor = ThreadPoolExecutor(max_workers=1)
 
 
 async def extract_frames(
@@ -12,6 +16,7 @@ async def extract_frames(
 ) -> list[str]:
     """Extract frames from video at given fps using FFmpeg.
 
+    Runs FFmpeg in a thread pool to avoid Windows asyncio subprocess issues.
     Returns sorted list of frame file paths.
     """
     if output_dir is None:
@@ -33,18 +38,17 @@ async def extract_frames(
         output_pattern,
     ]
 
-    proc = await asyncio.create_subprocess_exec(
-        *cmd,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE,
-    )
-    _, stderr = await proc.communicate()
-
-    if proc.returncode != 0:
-        raise RuntimeError(f"FFmpeg failed: {stderr.decode(errors='replace')}")
+    loop = asyncio.get_running_loop()
+    await loop.run_in_executor(_executor, _run_ffmpeg, cmd)
 
     frame_files = sorted(out.iterdir(), key=lambda p: int(p.stem.split("_")[1]))
     return [str(f) for f in frame_files]
+
+
+def _run_ffmpeg(cmd: list[str]) -> None:
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f"FFmpeg failed: {result.stderr}")
 
 
 async def get_video_duration(video_path: str) -> float:
@@ -56,10 +60,10 @@ async def get_video_duration(video_path: str) -> float:
         "-of", "csv=p=0",
         video_path,
     ]
-    proc = await asyncio.create_subprocess_exec(
-        *cmd,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE,
+
+    loop = asyncio.get_running_loop()
+    result = await loop.run_in_executor(
+        _executor,
+        lambda: subprocess.run(cmd, capture_output=True, text=True),
     )
-    stdout, _ = await proc.communicate()
-    return float(stdout.decode().strip())
+    return float(result.stdout.strip())
