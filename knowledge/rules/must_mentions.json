@@ -1,0 +1,32 @@
+[
+  {
+    "rule_id": "must_mention_85t_core_points",
+    "product_id": "85T",
+    "rule_type": "must_mention",
+    "correct_text": "",
+    "wrong_patterns": [],
+    "forbidden_patterns": [],
+    "required_patterns": ["15吨大通量", "水驱滤盾", "实时刮洗", "360°旋喷反冲洗", "疏水性抗污抑菌叠片滤芯"],
+    "allowed_patterns": [],
+    "match_mode": "exact",
+    "severity": "medium",
+    "action": "warn",
+    "explanation": "85T视频需提及核心卖点。",
+    "enabled": true
+  },
+  {
+    "rule_id": "must_mention_80t_pro_core_points",
+    "product_id": "80T Pro",
+    "rule_type": "must_mention",
+    "correct_text": "",
+    "wrong_patterns": [],
+    "forbidden_patterns": [],
+    "required_patterns": ["IPX5防水效果", "全自动"],
+    "allowed_patterns": [],
+    "match_mode": "exact",
+    "severity": "medium",
+    "action": "warn",
+    "explanation": "80T Pro视频需提及核心卖点。",
+    "enabled": true
+  }
+]

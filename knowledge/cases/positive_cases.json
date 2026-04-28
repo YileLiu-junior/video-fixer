@@ -1,0 +1,50 @@
+[
+  {
+    "case_id": "M5_POS_001",
+    "product_id": "M5",
+    "description": "M5 正确话术：RO膜与母婴认证",
+    "ocr_text": "韦思卡尔黑积木3.0净水器采用杜邦陶氏RO膜，具备母婴认证，安心守护家庭饮水。",
+    "expected_status": "pass",
+    "expected_rules": []
+  },
+  {
+    "case_id": "M5_POS_002",
+    "product_id": "M5",
+    "description": "M5 正确话术：弱碱水与鲜矿水",
+    "ocr_text": "韦思卡尔M5黑积木3.0净水器支持纯矿双轨出水，带来弱碱水和鲜矿水体验。",
+    "expected_status": "pass",
+    "expected_rules": []
+  },
+  {
+    "case_id": "85T_POS_001",
+    "product_id": "85T",
+    "description": "85T 正确话术：15吨大通量",
+    "ocr_text": "韦思卡尔反重力前置过滤器85T拥有15吨大通量，满足全屋用水过滤需求。",
+    "expected_status": "pass",
+    "expected_rules": []
+  },
+  {
+    "case_id": "85T_POS_002",
+    "product_id": "85T",
+    "description": "85T 正确话术：水驱滤盾与活鳃叠片滤芯",
+    "ocr_text": "韦思卡尔85T采用水驱滤盾结构，搭配活鳃叠片滤芯，过滤稳定且维护便捷。",
+    "expected_status": "pass",
+    "expected_rules": []
+  },
+  {
+    "case_id": "80T_PRO_POS_001",
+    "product_id": "80T Pro",
+    "description": "80T Pro 正确话术：全自动与定时清洗",
+    "ocr_text": "韦思卡尔80T Pro全自动反重力前置过滤器支持定时清洗，日常使用更省心。",
+    "expected_status": "pass",
+    "expected_rules": []
+  },
+  {
+    "case_id": "80T_PRO_POS_002",
+    "product_id": "80T Pro",
+    "description": "80T Pro 正确话术：IPX5防水",
+    "ocr_text": "韦思卡尔80T Pro具备IPX5防水能力，配合活鳃式叠片滤芯，适合家庭前置过滤场景。",
+    "expected_status": "pass",
+    "expected_rules": []
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "rule_id": "term_error_85t_huosai_filter",
+    "product_id": "85T",
+    "rule_type": "term_error",
+    "correct_text": "活鳃叠片滤芯",
+    "wrong_patterns": ["活塞碟片滤芯", "活腮叠片"],
+    "forbidden_patterns": [],
+    "required_patterns": [],
+    "allowed_patterns": [],
+    "match_mode": "exact",
+    "severity": "high",
+    "action": "fail",
+    "explanation": "85T滤芯术语应使用活鳃叠片滤芯。",
+    "enabled": true
+  },
+  {
+    "rule_id": "term_error_85t_jingzang_fenli",
+    "product_id": "85T",
+    "rule_type": "term_error",
+    "correct_text": "净脏分离",
+    "wrong_patterns": ["净污分离"],
+    "forbidden_patterns": [],
+    "required_patterns": [],
+    "allowed_patterns": [],
+    "match_mode": "exact",
+    "severity": "high",
+    "action": "fail",
+    "explanation": "85T相关表达应使用净脏分离。",
+    "enabled": true
+  },
+  {
+    "rule_id": "term_error_80t_pro_huosai_filter",
+    "product_id": "80T Pro",
+    "rule_type": "term_error",
+    "correct_text": "活鳃式叠片滤芯",
+    "wrong_patterns": ["活塞碟片滤芯", "活腮式叠片"],
+    "forbidden_patterns": [],
+    "required_patterns": [],
+    "allowed_patterns": [],
+    "match_mode": "exact",
+    "severity": "high",
+    "action": "fail",
+    "explanation": "80T Pro滤芯术语应使用活鳃式叠片滤芯。",
+    "enabled": true
+  },
+  {
+    "rule_id": "term_error_common_silver_antibacterial",
+    "product_id": null,
+    "rule_type": "term_error",
+    "correct_text": "载银抑菌母粒",
+    "wrong_patterns": ["载银抗菌母粒"],
+    "forbidden_patterns": [],
+    "required_patterns": [],
+    "allowed_patterns": [],
+    "match_mode": "exact",
+    "severity": "high",
+    "action": "fail",
+    "explanation": "通用术语应使用载银抑菌母粒。",
+    "enabled": true
+  }
+]

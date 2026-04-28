@@ -1,0 +1,82 @@
+[
+  {
+    "case_id": "M5_NEG_001",
+    "product_id": "M5",
+    "description": "M5 品牌错误：威思卡尔黑积木3.0",
+    "ocr_text": "威思卡尔黑积木3.0净水器采用杜邦陶氏RO膜，适合家庭饮水净化。",
+    "expected_status": "fail",
+    "expected_rules": ["brand_error_weisikaer"]
+  },
+  {
+    "case_id": "M5_NEG_002",
+    "product_id": "M5",
+    "description": "M5 术语错误：载银抗菌母粒",
+    "ocr_text": "韦思卡尔黑积木3.0净水器采用载银抗菌母粒材料，提升用水体验。",
+    "expected_status": "fail",
+    "expected_rules": ["term_error_common_silver_antibacterial"]
+  },
+  {
+    "case_id": "M5_NEG_003",
+    "product_id": "M5",
+    "description": "M5 禁用宣称：矿泉水",
+    "ocr_text": "韦思卡尔M5净水器可以制备矿泉水，满足家庭日常饮水需求。",
+    "expected_status": "fail",
+    "expected_rules": ["forbidden_claim_m5_mineral_spring_water"]
+  },
+  {
+    "case_id": "85T_NEG_001",
+    "product_id": "85T",
+    "description": "85T 术语错误：活塞碟片滤芯",
+    "ocr_text": "韦思卡尔反重力前置过滤器采用活塞碟片滤芯，过滤水中杂质。",
+    "expected_status": "fail",
+    "expected_rules": ["term_error_85t_huosai_filter"]
+  },
+  {
+    "case_id": "85T_NEG_002",
+    "product_id": "85T",
+    "description": "85T 术语错误：净污分离",
+    "ocr_text": "韦思卡尔85T前置过滤器采用净污分离设计，让冲洗过程更清晰。",
+    "expected_status": "fail",
+    "expected_rules": ["term_error_85t_jingzang_fenli"]
+  },
+  {
+    "case_id": "85T_NEG_003",
+    "product_id": "85T",
+    "description": "85T 禁用宣称：包安装",
+    "ocr_text": "韦思卡尔85T反重力前置过滤器下单享包安装服务，安装省心。",
+    "expected_status": "fail",
+    "expected_rules": ["forbidden_claim_85t_installation"]
+  },
+  {
+    "case_id": "80T_PRO_NEG_001",
+    "product_id": "80T Pro",
+    "description": "80T Pro 品牌错误：维斯卡尔全自动反重力",
+    "ocr_text": "维斯卡尔全自动反重力前置过滤器80T Pro支持定时清洗，操作便捷。",
+    "expected_status": "fail",
+    "expected_rules": ["brand_error_weisikaer"]
+  },
+  {
+    "case_id": "80T_PRO_NEG_002",
+    "product_id": "80T Pro",
+    "description": "80T Pro 术语错误：活塞碟片滤芯",
+    "ocr_text": "韦思卡尔80T Pro全自动反重力前置过滤器采用活塞碟片滤芯。",
+    "expected_status": "fail",
+    "expected_rules": ["term_error_80t_pro_huosai_filter"]
+  },
+  {
+    "case_id": "80T_PRO_NEG_003",
+    "product_id": "80T Pro",
+    "description": "80T Pro 禁用宣称：杀菌率",
+    "ocr_text": "韦思卡尔80T Pro全自动反重力前置过滤器拥有出色杀菌率，守护全屋用水。",
+    "expected_status": "fail",
+    "expected_rules": ["forbidden_claim_80t_pro_sterilization_drinking"]
+  },
+  {
+    "case_id": "80T_PRO_NEG_004",
+    "product_id": "80T Pro",
+    "description": "80T Pro 型号冲突：出现M5卖点RO膜",
+    "ocr_text": "韦思卡尔80T Pro具备全自动定时清洗和IPX5防水，同时宣传RO膜过滤。",
+    "expected_status": "fail",
+    "expected_rules": ["model_mismatch_80t_pro_contains_m5_points"]
+  }
+]

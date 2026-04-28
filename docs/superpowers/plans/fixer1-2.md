@@ -1,11 +1,25 @@
-# fixer1-2: 知识库重构 + 三层审核管线
+# fixer1-2: 全量重构 — 知识库 + 三层管线 + PaddleOCR
 
 ## 目标
 
-将当前 V1 的两层审核管线（规则匹配 → LLM 终判）重构为：
-- **Wiki/Markdown 维护层** + **可执行结构化规则库**
-- **三层审核管线**：RuleEngine → ProductRouter+ConflictChecker → LLMVerifier
-- 规则驱动，LLM 只处理模糊/冲突/警告情况
+将当前 V1 系统（DeepSeek-OCR + 规则匹配 → LLM 终判）重构为：
+- **OCR 引擎**：DeepSeek-OCR → PaddleOCR
+- **知识库**：Wiki/Markdown 维护层 + 可执行结构化规则库
+- **审核管线**：三层判断 — RuleEngine → ProductRouter+ConflictChecker → LLMVerifier
+- **规则驱动**，LLM 只处理模糊/冲突/警告情况
+
+## 任务格式说明
+
+每个任务都是一个独立、可执行的单元，包含以下字段：
+
+| 字段 | 说明 |
+|------|------|
+| **目标** | 一句话描述这个任务要做什么 |
+| **文件** | 需要创建/修改的文件路径列表 |
+| **需求** | 具体实现要求，逐条列出 |
+| **验收** | 如何验证任务完成 |
+
+子 agent（Codex CLI）会拿到完整任务描述 + 项目上下文，独立完成编码、测试、自审。
 
 ## 执行方式
 
@@ -492,32 +506,70 @@ negative_cases 必须包含 expected_rules（预期的 rule_id 列表）。
 
 ---
 
+### Task 13: OCR 引擎替换为 PaddleOCR
+
+**目标：** 将 DeepSeek-OCR 替换为 PaddleOCR GPU 版（`paddlepaddle-gpu==3.3.0` + `paddleocr`）
+
+**文件：** `app/extractors/ocr.py`、`app/config.py`、`.env`
+
+**需求：**
+1. 安装 paddlepaddle-gpu==3.3.0（百度源 `https://www.paddlepaddle.org.cn/packages/stable/cu126/`）和 paddleocr（`pip install paddleocr`）
+2. 重写 `OCRExtractor` 类，保持 `TextExtractor` 接口不变：
+   - `__init__`：初始化 PaddleOCR 引擎（`PaddleOCR(use_angle_cls=True, lang='ch', use_gpu=True)`）
+   - `_ocr_frame(image_path, timestamp)`：用 PaddleOCR 识别单帧图片，返回 `TextSegment`
+   - `extract(video_path)`：调用 `extract_frames` 抽帧，逐帧 OCR，去重合并
+3. 去掉 `.env` 中的 `OCR_MODEL_PATH` 配置，增加 `OCR_ENGINE=paddle` 配置
+4. `app/config.py` 相应调整配置项
+
+**PaddleOCR 调用示例：**
+```python
+from paddleocr import PaddleOCR
+ocr = PaddleOCR(use_angle_cls=True, lang='ch', use_gpu=True)
+result = ocr.ocr(image_path, cls=True)
+# result[0] 是识别结果列表，每个元素格式：
+# [[x1,y1,x2,y2,x3,y3,x4,y4], (text, confidence)]
+```
+
+**注意：** PaddleOCR 返回的坐标是四点坐标 `[x1,y1,x2,y2,x3,y3,x4,y4]`，需要转为 `(x1,y1,x2,y2)` bbox 格式。
+
+**验收：**
+- `python -c "from paddleocr import PaddleOCR; PaddleOCR(use_angle_cls=True, lang='ch', use_gpu=True)"` 能正常初始化
+- `OCRExtractor.extract(video_path)` 返回 `list[TextSegment]`
+- `test_smoke.py "F:\Program Files\Video-fixer\test-videos\test.mp4"` 能跑通
+
+---
+
 ## 执行顺序
 
 ```
-Task 1 (Wiki)        ─── 独立，可先执行
-Task 2 (Rules JSON)  ─── 独立，可先执行
-│
-├── Task 3 (TextNormalizer)    ─── 依赖 Task 2
-├── Task 4 (RuleEngine)         ─── 依赖 Task 2
-├── Task 5 (ProductRouter)      ─── 依赖 Task 2
-├── Task 6 (ConflictChecker)    ─── 依赖 Task 2
-├── Task 7 (LLMVerifier)        ─── 依赖 Task 2
-│
-├── Task 8 (Review Pipeline)    ─── 依赖 Task 3-7
-├── Task 9 (Router Update)      ─── 依赖 Task 8
-├── Task 10 (Frontend)          ─── 依赖 Task 9
-│
-├── Task 11 (Test Cases)        ─── 依赖 Task 2
-├── Task 12 (Smoke + Regression) ─── 依赖 Task 8, 11
+Phase A: 知识库 + 规则文件（并行）
+  Task 1 (Wiki) ─── 独立
+  Task 2 (Rules JSON) ─── 独立
+
+Phase B: 核心模块（并行，依赖 Task 2）
+  Task 3 (TextNormalizer)
+  Task 4 (RuleEngine)
+  Task 5 (ProductRouter)
+  Task 6 (ConflictChecker)
+  Task 7 (LLMVerifier)
+
+Phase C: 管线组装（串行）
+  Task 8 (Review Pipeline) → Task 9 (Router Update) → Task 10 (Frontend)
+
+Phase D: 测试 + OCR（可并行）
+  Task 11 (Test Cases)
+  Task 13 (PaddleOCR)
+
+Phase E: 最终验证（串行）
+  Task 12 (Smoke + Regression)
 ```
 
 **并行建议：**
-- 第一波（并行）：Task 1, Task 2, Task 3
-- 第二波（并行）：Task 4, Task 5, Task 6, Task 7
+- 第一波（并行）：Task 1, Task 2
+- 第二波（并行）：Task 3, Task 4, Task 5, Task 6, Task 7
 - 第三波（串行）：Task 8 → Task 9 → Task 10
-- 第四波（并行）：Task 11, Task 12
-- 最终：冒烟测试验证
+- 第四波（并行）：Task 11, Task 13
+- 最终：Task 12 冒烟测试验证
 
 ## 终止条件
 

@@ -1,0 +1,32 @@
+[
+  {
+    "rule_id": "brand_error_weisikaer",
+    "product_id": null,
+    "rule_type": "brand_error",
+    "correct_text": "韦思卡尔",
+    "wrong_patterns": ["威思卡尔", "维斯卡尔", "韦斯卡"],
+    "forbidden_patterns": [],
+    "required_patterns": [],
+    "allowed_patterns": [],
+    "match_mode": "exact",
+    "severity": "critical",
+    "action": "fail",
+    "explanation": "品牌名韦思卡尔的错误写法。",
+    "enabled": true
+  },
+  {
+    "rule_id": "brand_error_dupont_taoshi",
+    "product_id": null,
+    "rule_type": "brand_error",
+    "correct_text": "杜邦陶氏",
+    "wrong_patterns": ["杜邦道氏", "杜邦涛氏", "杜邦陶式"],
+    "forbidden_patterns": [],
+    "required_patterns": [],
+    "allowed_patterns": [],
+    "match_mode": "exact",
+    "severity": "critical",
+    "action": "fail",
+    "explanation": "杜邦陶氏品牌/材料名称的错误写法。",
+    "enabled": true
+  }
+]

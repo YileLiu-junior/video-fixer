@@ -1,0 +1,26 @@
+[
+  {
+    "case_id": "REG_001",
+    "product_id": "85T",
+    "description": "回归：85T 出现M5专属弱碱水卖点应拦截",
+    "ocr_text": "韦思卡尔85T反重力前置过滤器支持弱碱水体验，并拥有15吨大通量。",
+    "expected_status": "fail",
+    "expected_rules": ["model_mismatch_85t_contains_m5_points"]
+  },
+  {
+    "case_id": "REG_002",
+    "product_id": "M5",
+    "description": "回归：M5 出现前置过滤器15吨卖点应拦截",
+    "ocr_text": "韦思卡尔M5黑积木3.0净水器拥有15吨大通量和水驱滤盾设计。",
+    "expected_status": "fail",
+    "expected_rules": ["model_mismatch_m5_contains_prefilter_points"]
+  },
+  {
+    "case_id": "REG_003",
+    "product_id": "M5",
+    "description": "回归：鲜矿水允许但矿泉水仍应拦截",
+    "ocr_text": "韦思卡尔M5支持鲜矿水体验，不应宣传为矿泉水。",
+    "expected_status": "fail",
+    "expected_rules": ["forbidden_claim_m5_mineral_spring_water"]
+  }
+]

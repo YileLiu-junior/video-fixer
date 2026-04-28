@@ -1,0 +1,18 @@
+[
+  {"rule_id": "brand_error_weisikaer", "rule_type": "brand_error", "product_id": null, "severity": "critical", "action": "fail"},
+  {"rule_id": "brand_error_dupont_taoshi", "rule_type": "brand_error", "product_id": null, "severity": "critical", "action": "fail"},
+  {"rule_id": "term_error_85t_huosai_filter", "rule_type": "term_error", "product_id": "85T", "severity": "high", "action": "fail"},
+  {"rule_id": "term_error_85t_jingzang_fenli", "rule_type": "term_error", "product_id": "85T", "severity": "high", "action": "fail"},
+  {"rule_id": "term_error_80t_pro_huosai_filter", "rule_type": "term_error", "product_id": "80T Pro", "severity": "high", "action": "fail"},
+  {"rule_id": "term_error_common_silver_antibacterial", "rule_type": "term_error", "product_id": null, "severity": "high", "action": "fail"},
+  {"rule_id": "forbidden_claim_85t_installation", "rule_type": "forbidden_claim", "product_id": "85T", "severity": "high", "action": "fail"},
+  {"rule_id": "forbidden_claim_85t_sterilization_rate", "rule_type": "forbidden_claim", "product_id": "85T", "severity": "high", "action": "fail"},
+  {"rule_id": "forbidden_claim_80t_pro_sterilization_drinking", "rule_type": "forbidden_claim", "product_id": "80T Pro", "severity": "high", "action": "fail"},
+  {"rule_id": "forbidden_claim_m5_mineral_spring_water", "rule_type": "forbidden_claim", "product_id": "M5", "severity": "high", "action": "fail"},
+  {"rule_id": "forbidden_claim_m5_cclc", "rule_type": "forbidden_claim", "product_id": "M5", "severity": "high", "action": "fail"},
+  {"rule_id": "must_mention_85t_core_points", "rule_type": "must_mention", "product_id": "85T", "severity": "medium", "action": "warn"},
+  {"rule_id": "must_mention_80t_pro_core_points", "rule_type": "must_mention", "product_id": "80T Pro", "severity": "medium", "action": "warn"},
+  {"rule_id": "model_mismatch_85t_contains_m5_points", "rule_type": "model_mismatch", "product_id": "85T", "severity": "high", "action": "fail"},
+  {"rule_id": "model_mismatch_80t_pro_contains_m5_points", "rule_type": "model_mismatch", "product_id": "80T Pro", "severity": "high", "action": "fail"},
+  {"rule_id": "model_mismatch_m5_contains_prefilter_points", "rule_type": "model_mismatch", "product_id": "M5", "severity": "high", "action": "fail"}
+]

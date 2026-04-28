@@ -11,7 +11,7 @@ DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 DEEPSEEK_API_BASE = os.getenv("DEEPSEEK_API_BASE", "https://api.deepseek.com")
 DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
 
-OCR_MODEL_PATH = os.getenv("OCR_MODEL_PATH", "deepseek-ai/DeepSeek-OCR")
+OCR_ENGINE = os.getenv("OCR_ENGINE", "paddle")
 
 UPLOAD_DIR = BASE_DIR / os.getenv("UPLOAD_DIR", "uploads")
 FRAME_DIR = BASE_DIR / os.getenv("FRAME_DIR", "frames")

@@ -3,15 +3,30 @@
     "allow": [
       "Read(//c/Users/Yile/.claude/skills/**)",
       "Read(//c/Users/Yile/.codex/**)",
-      "Bash(mkdir -p ~/.claude/skills/codex-agent)",
-      "Bash(mkdir -p ~/.codex)",
+      "Bash(mkdir *)",
       "Bash(python *)",
+      "Bash(pip *)",
+      "Bash(git *)",
+      "Bash(cd *)",
+      "Bash(codex *)",
+      "Bash(npx *)",
+      "Bash(npm *)",
+      "Bash(ls *)",
+      "Bash(echo *)",
+      "Bash(cat *)",
+      "Bash(which *)",
       "WebSearch",
       "WebFetch(domain:github.com)",
       "WebFetch(domain:www.npmjs.com)",
-      "Bash(codex --help)",
-      "Bash(codex exec *)",
-      "Bash(npx agent-browser *)"
-    ]
+      "WebFetch(domain:pypi.org)",
+      "WebFetch(domain:python.org)",
+      "Bash(\"F:/Program Files/Video-fixer/.venv/Scripts/pip\" install *)",
+      "Bash(\"F:/Program Files/Video-fixer/.venv/Scripts/python\" *)",
+      "Bash(xargs -n1 basename)",
+      "Bash(.venv\\\\Scripts\\\\python.exe test_regression.py)",
+      "Bash(\".venv/Scripts/python.exe\" test_regression.py)",
+      "Bash(\".venv/Scripts/python.exe\" test_smoke.py \"test-videos/test.mp4\")"
+    ],
+    "defaultMode": "acceptEdits"
   }
 }
