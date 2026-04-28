@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Yile/.claude/skills/**)",
+      "Read(//c/Users/Yile/.codex/**)",
+      "Bash(mkdir -p ~/.claude/skills/codex-agent)",
+      "Bash(mkdir -p ~/.codex)",
+      "Bash(python *)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:www.npmjs.com)",
+      "Bash(codex --help)",
+      "Bash(codex exec *)",
+      "Bash(npx agent-browser *)"
+    ]
+  }
+}

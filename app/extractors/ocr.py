@@ -27,7 +27,7 @@ class OCRExtractor(TextExtractor):
         )
         self._model = AutoModel.from_pretrained(
             self._model_path,
-            _attn_implementation="flash_attention_2",
+            attn_implementation="eager",
             trust_remote_code=True,
             use_safetensors=True,
         )
