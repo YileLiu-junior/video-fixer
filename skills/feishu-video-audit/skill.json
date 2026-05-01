@@ -1,0 +1,31 @@
+{
+  "name": "feishu-video-audit",
+  "version": "0.1.0",
+  "description": "Feishu CLI/Agent skill for syncing knowledge, triggering video audits, querying results, and writing reports back to Feishu.",
+  "entrypoints": {
+    "sync_kb": {
+      "method": "POST",
+      "path": "/feishu-skill/sync-kb"
+    },
+    "audit_video": {
+      "method": "POST",
+      "path": "/feishu-skill/audit-video"
+    },
+    "upload_video": {
+      "method": "POST",
+      "path": "/feishu-skill/upload-video"
+    },
+    "get_result": {
+      "method": "GET",
+      "path": "/feishu-skill/result/{task_id}"
+    },
+    "health": {
+      "method": "GET",
+      "path": "/feishu-skill/health"
+    }
+  },
+  "service": {
+    "default_base_url": "http://127.0.0.1:8000",
+    "mock_feishu": true
+  }
+}

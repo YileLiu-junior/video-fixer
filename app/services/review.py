@@ -1,6 +1,5 @@
 from typing import Any
 
-from app.extractors.ocr import OCRExtractor
 from app.services.conflict_checker import ConflictChecker
 from app.services.llm_verifier import LLMVerifier
 from app.services.product_router import ProductRouter
@@ -19,7 +18,9 @@ VALID_DECISION_SOURCES = {
 
 async def run_review(video_path: str) -> dict:
     """Run the V2 three-layer video review pipeline."""
-    segments = await OCRExtractor().extract(video_path)
+    from app.extractors.factory import get_text_extractor
+
+    segments = await get_text_extractor().extract(video_path)
 
     normalizer = TextNormalizer()
     segments = normalizer.normalize_segments(segments)
